@@ -3,7 +3,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 
-//todo: remove mock functionality
 const documents = {
   agreements: [
     { id: 1, name: "PPA Agreement - Pune Project.pdf", size: "2.5 MB", date: "2024-12-15" },
@@ -21,6 +20,20 @@ const documents = {
     { id: 7, name: "Land Lease Agreement.pdf", size: "1.2 MB", date: "2024-12-08" },
     { id: 8, name: "NOC Certificate.pdf", size: "450 KB", date: "2024-12-05" },
   ],
+  templates: [
+    { id: 9, name: "Solar Installation Proposal Template.docx", size: "450 KB", date: "2024-01-01", type: "Proposal" },
+    { id: 10, name: "Site Survey Report Template.pdf", size: "320 KB", date: "2024-01-01", type: "Survey" },
+    { id: 11, name: "Quotation Format - Residential.xlsx", size: "180 KB", date: "2024-01-01", type: "Quotation" },
+    { id: 12, name: "Quotation Format - Commercial.xlsx", size: "195 KB", date: "2024-01-01", type: "Quotation" },
+    { id: 13, name: "AMC Agreement Template.docx", size: "280 KB", date: "2024-01-01", type: "Agreement" },
+    { id: 14, name: "Service Ticket Template.pdf", size: "150 KB", date: "2024-01-01", type: "Service" },
+    { id: 15, name: "Invoice Template with GST.xlsx", size: "220 KB", date: "2024-01-01", type: "Invoice" },
+    { id: 16, name: "Project Completion Certificate.docx", size: "200 KB", date: "2024-01-01", type: "Certificate" },
+    { id: 17, name: "Subsidy Application Form.pdf", size: "380 KB", date: "2024-01-01", type: "Subsidy" },
+    { id: 18, name: "NOC Application Template.docx", size: "160 KB", date: "2024-01-01", type: "Legal" },
+    { id: 19, name: "Installation Checklist.pdf", size: "240 KB", date: "2024-01-01", type: "Checklist" },
+    { id: 20, name: "Customer Feedback Form.pdf", size: "130 KB", date: "2024-01-01", type: "Feedback" },
+  ],
 };
 
 export default function DocumentsPage() {
@@ -35,11 +48,12 @@ export default function DocumentsPage() {
       </div>
 
       <Tabs defaultValue="agreements" className="space-y-4">
-        <TabsList className="grid w-full grid-cols-4">
+        <TabsList className="grid w-full grid-cols-5">
           <TabsTrigger value="agreements" data-testid="tab-agreements">Agreements</TabsTrigger>
           <TabsTrigger value="technical" data-testid="tab-technical">Technical</TabsTrigger>
           <TabsTrigger value="financial" data-testid="tab-financial">Financial</TabsTrigger>
           <TabsTrigger value="legal" data-testid="tab-legal">Legal</TabsTrigger>
+          <TabsTrigger value="templates" data-testid="tab-templates">Templates</TabsTrigger>
         </TabsList>
 
         {Object.entries(documents).map(([category, docs]) => (

@@ -65,9 +65,9 @@ export function AppSidebar() {
           <div className="flex items-center justify-center w-10 h-10 bg-sidebar-accent rounded-lg">
             <Sun className="h-6 w-6 text-sidebar-accent-foreground" />
           </div>
-          <div>
-            <h2 className="text-base font-bold text-sidebar-foreground">Soryouth</h2>
-            <p className="text-xs text-sidebar-foreground/70">Solar EPC CRM</p>
+          <div className="bg-primary px-3 py-1.5 rounded-md">
+            <h2 className="text-base font-bold text-primary-foreground">Soryouth</h2>
+            <p className="text-xs text-primary-foreground/90">Solar EPC CRM</p>
           </div>
         </div>
       </SidebarHeader>
