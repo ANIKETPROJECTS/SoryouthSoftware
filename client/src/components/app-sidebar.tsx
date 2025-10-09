@@ -13,7 +13,12 @@ import {
   IndianRupee,
   Star,
   Settings,
-  Sun
+  Sun,
+  Package,
+  Receipt,
+  Landmark,
+  Zap,
+  Building2
 } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import {
@@ -38,6 +43,11 @@ const menuItems = [
   { title: "Tasks", url: "/tasks", icon: CheckSquare },
   { title: "Documents", url: "/documents", icon: FolderOpen },
   { title: "AMC & Tickets", url: "/tickets", icon: Wrench },
+  { title: "Inventory", url: "/inventory", icon: Package },
+  { title: "Invoicing", url: "/invoicing", icon: Receipt },
+  { title: "Subsidies", url: "/subsidies", icon: Landmark },
+  { title: "Performance", url: "/performance", icon: Zap },
+  { title: "Vendors", url: "/vendors", icon: Building2 },
   { title: "Users", url: "/users", icon: UserCog },
   { title: "Analytics", url: "/analytics", icon: TrendingUp },
   { title: "Expenses", url: "/expenses", icon: IndianRupee },

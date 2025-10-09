@@ -17,6 +17,11 @@ import CommunicationsPage from "@/pages/communications";
 import TasksPage from "@/pages/tasks";
 import DocumentsPage from "@/pages/documents";
 import TicketsPage from "@/pages/tickets";
+import InventoryPage from "@/pages/inventory";
+import InvoicingPage from "@/pages/invoicing";
+import SubsidiesPage from "@/pages/subsidies";
+import PerformancePage from "@/pages/performance";
+import VendorsPage from "@/pages/vendors";
 import UsersPage from "@/pages/users";
 import AnalyticsPage from "@/pages/analytics";
 import ExpensesPage from "@/pages/expenses";
@@ -36,6 +41,11 @@ function Router() {
       <Route path="/tasks" component={TasksPage} />
       <Route path="/documents" component={DocumentsPage} />
       <Route path="/tickets" component={TicketsPage} />
+      <Route path="/inventory" component={InventoryPage} />
+      <Route path="/invoicing" component={InvoicingPage} />
+      <Route path="/subsidies" component={SubsidiesPage} />
+      <Route path="/performance" component={PerformancePage} />
+      <Route path="/vendors" component={VendorsPage} />
       <Route path="/users" component={UsersPage} />
       <Route path="/analytics" component={AnalyticsPage} />
       <Route path="/expenses" component={ExpensesPage} />
