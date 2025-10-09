@@ -62,8 +62,8 @@ export function AppSidebar() {
     <Sidebar>
       <SidebarHeader className="p-6 border-b border-sidebar-border">
         <div className="flex items-center gap-3">
-          <div className="flex items-center justify-center w-10 h-10 bg-sidebar-accent rounded-lg">
-            <Sun className="h-6 w-6 text-sidebar-accent-foreground" />
+          <div className="flex items-center justify-center w-10 h-10 bg-amber-400 rounded-lg">
+            <Sun className="h-6 w-6 text-amber-900" />
           </div>
           <div className="bg-primary px-3 py-1.5 rounded-md">
             <h2 className="text-base font-bold text-primary-foreground">Soryouth</h2>

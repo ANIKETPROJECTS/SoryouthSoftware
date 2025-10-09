@@ -1,4 +1,4 @@
-import { Switch, Route } from "wouter";
+import { Switch, Route, useLocation } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -8,6 +8,9 @@ import { AppSidebar } from "@/components/app-sidebar";
 import { ThemeProvider } from "@/components/theme-provider";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { NotificationsDropdown } from "@/components/notifications-dropdown";
+import { SectionInfoDialog } from "@/components/section-info-dialog";
+import { Button } from "@/components/ui/button";
+import { Search, HelpCircle, User } from "lucide-react";
 import Dashboard from "@/pages/dashboard";
 import LeadsPage from "@/pages/leads";
 import ProposalsPage from "@/pages/proposals";
@@ -56,6 +59,40 @@ function Router() {
   );
 }
 
+function AppContent() {
+  const [location] = useLocation();
+
+  return (
+    <div className="flex h-screen w-full">
+      <AppSidebar />
+      <div className="flex flex-col flex-1">
+        <header className="flex items-center justify-between px-6 py-4 border-b sticky top-0 bg-background z-10">
+          <SidebarTrigger data-testid="button-sidebar-toggle" />
+          <div className="flex items-center gap-2">
+            <Button variant="ghost" size="sm" data-testid="button-search">
+              <Search className="h-4 w-4" />
+            </Button>
+            <SectionInfoDialog currentPath={location} />
+            <Button variant="ghost" size="sm" data-testid="button-help">
+              <HelpCircle className="h-4 w-4" />
+            </Button>
+            <Button variant="ghost" size="sm" data-testid="button-profile">
+              <User className="h-4 w-4" />
+            </Button>
+            <NotificationsDropdown />
+            <ThemeToggle />
+          </div>
+        </header>
+        <main className="flex-1 overflow-auto p-8">
+          <div className="max-w-7xl mx-auto">
+            <Router />
+          </div>
+        </main>
+      </div>
+    </div>
+  );
+}
+
 function App() {
   const style = {
     "--sidebar-width": "16rem",
@@ -67,23 +104,7 @@ function App() {
       <ThemeProvider defaultTheme="light">
         <TooltipProvider>
           <SidebarProvider style={style as React.CSSProperties}>
-            <div className="flex h-screen w-full">
-              <AppSidebar />
-              <div className="flex flex-col flex-1">
-                <header className="flex items-center justify-between px-6 py-4 border-b sticky top-0 bg-background z-10">
-                  <SidebarTrigger data-testid="button-sidebar-toggle" />
-                  <div className="flex items-center gap-2">
-                    <NotificationsDropdown />
-                    <ThemeToggle />
-                  </div>
-                </header>
-                <main className="flex-1 overflow-auto p-8">
-                  <div className="max-w-7xl mx-auto">
-                    <Router />
-                  </div>
-                </main>
-              </div>
-            </div>
+            <AppContent />
           </SidebarProvider>
           <Toaster />
         </TooltipProvider>
