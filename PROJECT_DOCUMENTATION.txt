@@ -1,0 +1,542 @@
+================================================================================
+SORYOUTH RENEWABLE ENERGY - SOLAR EPC CRM SYSTEM
+Complete Project Documentation
+================================================================================
+
+PROJECT OVERVIEW
+================================================================================
+This is a comprehensive Customer Relationship Management (CRM) system built 
+specifically for Soryouth Renewable Energy Pvt Ltd, a Solar EPC (Engineering, 
+Procurement, and Construction) company operating across India. The system 
+manages the complete lifecycle of solar installation projects from initial 
+lead capture to post-installation maintenance.
+
+TECHNOLOGY STACK
+================================================================================
+Frontend:
+- React 18.3.1 with TypeScript
+- Vite for build tooling
+- Tailwind CSS for styling
+- shadcn/ui component library
+- Recharts for data visualization
+- Wouter for routing
+- TanStack Query for state management
+
+Backend:
+- Node.js with Express
+- TypeScript
+- Drizzle ORM for database operations
+- Neon PostgreSQL database
+- Passport.js for authentication
+- Express Session for session management
+
+Design System:
+- Custom theme with green/white color scheme (light mode)
+- Dark mode support
+- Responsive design
+- Professional UI with Inter font family
+
+================================================================================
+MAIN FEATURES AND MODULES
+================================================================================
+
+1. DASHBOARD (/)
+================================================================================
+The central hub providing real-time overview of business metrics.
+
+Features:
+- Time-based greeting (Good Morning/Afternoon/Evening)
+- Key Performance Indicators (KPIs):
+  * Today's Revenue with trend comparison
+  * Active Installations count
+  * Low Stock Items alerts
+  * Total Customers count
+  
+- Revenue Trend Chart:
+  * Area chart showing 6-month revenue vs target
+  * Visual trend analysis with gradient fill
+  * Monthly breakdown in Indian Rupees (Lakhs)
+  
+- Installation Performance Chart:
+  * Bar chart showing weekly installation data
+  * Breakdown by project type (Residential, Commercial, Industrial)
+  * 4-week comparative view
+  
+- Active Installations Widget:
+  * Real-time project status tracking
+  * Handler assignment visibility
+  * Progress percentage with visual indicators
+  * Time tracking (when started)
+  
+- Low Stock Alerts:
+  * Critical/Warning/OK status indicators
+  * Reorder level monitoring
+  * Current stock quantities
+  * Item details (Solar Panels, Inverters, Mounting Structures, Cables)
+  
+- Upcoming Site Surveys:
+  * Schedule overview with dates and times
+  * Assigned engineer information
+  * Location details
+  
+- AMC Renewals Due:
+  * Contract value display
+  * Days remaining countdown
+  * Renewal date tracking
+  
+- Pending Approvals:
+  * Quotation approvals
+  * Design change requests
+  * Amount and submitter tracking
+
+2. LEAD MANAGEMENT (/leads)
+================================================================================
+Complete lead tracking and conversion pipeline.
+
+Features:
+- Lead capture and contact information storage
+- Lead status tracking:
+  * New leads
+  * Proposal stage
+  * Negotiation phase
+  * Won deals
+  * Lost opportunities
+- Search and filter functionality
+- Contact details management
+- Lead source tracking
+- Conversion tracking
+
+3. PROPOSAL & QUOTATION (/proposals)
+================================================================================
+Professional proposal and quote generation system.
+
+Features:
+- Quotation creation and management
+- Pricing calculations
+- System design specifications
+- ROI (Return on Investment) calculations
+- Proposal templates
+- Version control for revisions
+- Approval workflow
+- PDF generation capability
+
+4. PROJECT PIPELINE (/projects)
+================================================================================
+Visual project management with Kanban-style workflow.
+
+Features:
+- Kanban board view of all projects
+- Project stages visualization
+- Client information display
+- System size and capacity tracking
+- Progress monitoring
+- Status updates
+- Team assignment
+- Timeline tracking
+
+5. SITE SURVEY & DOCUMENTATION (/surveys)
+================================================================================
+Technical site assessment and documentation management.
+
+Features:
+- Survey scheduling and calendar
+- Engineer assignment
+- Site assessment checklists
+- Photo documentation upload
+- Technical measurements recording
+- Roof analysis data
+- Shadow analysis
+- System feasibility reports
+- Document attachment capability
+
+6. CUSTOMER COMMUNICATION (/communications)
+================================================================================
+Multi-channel communication platform.
+
+Features:
+- WhatsApp integration
+- Email communication
+- SMS capabilities
+- Message templates
+- Communication history
+- Contact management
+- Bulk messaging
+- Template management
+
+7. TASK ASSIGNMENT & WORKFLOW (/tasks)
+================================================================================
+Team task management and workflow automation.
+
+Features:
+- Task creation and assignment
+- Priority levels
+- Due date tracking
+- Status updates
+- Task categories
+- Team workload view
+- Completion tracking
+- Automated reminders
+
+8. DOCUMENT REPOSITORY (/documents)
+================================================================================
+Centralized document storage and management.
+
+Features:
+- Document upload and storage
+- Category organization
+- Project-wise document linking
+- Version control
+- Search functionality
+- Access control
+- File type support (PDF, Images, CAD files)
+- Download capabilities
+
+9. AMC & SERVICE TICKETS (/tickets)
+================================================================================
+Annual Maintenance Contract and service request management.
+
+Features:
+- AMC contract tracking
+- Service ticket generation
+- Priority assignment (High, Medium, Low)
+- Status tracking (Open, In Progress, Resolved)
+- Engineer assignment
+- Resolution time tracking
+- Customer feedback collection
+- Preventive maintenance scheduling
+
+10. INVENTORY MANAGEMENT (/inventory)
+================================================================================
+Complete inventory control for solar components.
+
+Features:
+- Stock level monitoring
+- Component tracking:
+  * Solar Panels (various wattages)
+  * Inverters (String, Hybrid, Micro)
+  * Mounting Structures
+  * Cables and Connectors
+  * Batteries
+  * Monitoring Systems
+- Reorder level alerts
+- Stock movement tracking
+- Supplier information
+- Purchase order integration
+- Low stock notifications
+- Inventory valuation
+
+11. INVOICING & PAYMENTS (/invoicing)
+================================================================================
+Financial transaction and invoice management.
+
+Features:
+- Invoice generation
+- Payment tracking
+- Payment status monitoring (Paid, Pending, Overdue)
+- Payment history
+- GST calculations
+- Multiple payment methods
+- Receipt generation
+- Payment reminders
+- Outstanding balance tracking
+
+12. SUBSIDY & FINANCING (/subsidies)
+================================================================================
+Government subsidy and loan application management.
+
+Features:
+- Subsidy scheme information
+- Application form generation
+- Document submission tracking
+- Approval status monitoring
+- Loan application assistance
+- Financial institution coordination
+- Disbursement tracking
+- Compliance documentation
+
+13. PERFORMANCE MONITORING (/performance)
+================================================================================
+Real-time performance tracking of installed systems.
+
+Features:
+- System performance metrics
+- Energy generation tracking
+- Performance ratio calculations
+- Downtime monitoring
+- Efficiency analysis
+- Alert system for underperformance
+- Historical data comparison
+- Weather correlation
+
+14. VENDOR MANAGEMENT (/vendors)
+================================================================================
+Supplier and vendor relationship management.
+
+Features:
+- Vendor database
+- Vendor rating system
+- Purchase order management
+- Vendor performance tracking
+- Contact information
+- Payment terms
+- Product catalog
+- Vendor status (Active, Inactive)
+- Order history
+
+15. USER & ROLE MANAGEMENT (/users)
+================================================================================
+System user administration and access control.
+
+Features:
+- User account creation
+- Role assignment:
+  * Admin (full access)
+  * Sales (lead and proposal access)
+  * Engineer (technical and site access)
+  * Support (ticket and service access)
+- Permission management
+- Activity logging
+- User status control
+- Profile management
+- Password management
+
+16. PERFORMANCE ANALYTICS (/analytics)
+================================================================================
+Business intelligence and reporting.
+
+Features:
+- Conversion rate analysis
+- Sales growth metrics
+- Customer satisfaction scores
+- Engineer performance metrics
+- Revenue analytics
+- Project completion rates
+- Lead source effectiveness
+- Regional performance comparison
+- Custom report generation
+- Data export capabilities
+
+17. EXPENSE & PAYMENT TRACKING (/expenses)
+================================================================================
+Project cost and expense management.
+
+Features:
+- Project expense recording
+- Expense categories
+- Revenue vs Expense analysis
+- Cost breakdown
+- Budget tracking
+- Vendor payment tracking
+- Expense approval workflow
+- Financial reports
+- Profit margin calculations
+
+18. CUSTOMER FEEDBACK & RATINGS (/feedback)
+================================================================================
+Customer satisfaction and feedback collection.
+
+Features:
+- Feedback form collection
+- Rating system (1-5 stars)
+- Customer testimonials
+- Service quality tracking
+- Issue identification
+- Follow-up management
+- Satisfaction trends
+- Review management
+
+19. SETTINGS & PREFERENCES (/settings)
+================================================================================
+System configuration and personalization.
+
+Features:
+- User profile settings
+- Company branding customization
+- Theme selection (Light/Dark mode)
+- Color scheme customization
+- Notification preferences
+- Data backup options
+- System preferences
+- Language settings (planned)
+- Email configuration
+
+================================================================================
+KEY WORKFLOWS
+================================================================================
+
+Lead to Installation Workflow:
+1. Lead capture → Lead Management
+2. Site survey scheduling → Site Survey module
+3. Proposal generation → Proposals
+4. Quotation approval → Pending Approvals
+5. Project creation → Project Pipeline
+6. Inventory allocation → Inventory Management
+7. Installation tracking → Active Installations
+8. Quality check and completion
+9. Invoice generation → Invoicing
+10. Payment collection → Payment Tracking
+
+Maintenance Workflow:
+1. AMC contract creation → AMC Management
+2. Preventive maintenance scheduling → Tasks
+3. Service ticket creation → Tickets
+4. Engineer assignment → Task Assignment
+5. Issue resolution → Ticket Management
+6. Customer feedback → Feedback Collection
+7. Contract renewal tracking → AMC Renewals
+
+================================================================================
+DATA VISUALIZATION
+================================================================================
+
+Charts and Graphs:
+- Revenue Trend (Area Chart): Monthly revenue vs target over 6 months
+- Installation Performance (Bar Chart): Weekly breakdown by project type
+- Sales Performance Charts
+- Lead Funnel Visualization
+- Stock Level Indicators
+- Performance Metrics Graphs
+- Expense Trend Analysis
+
+================================================================================
+SECURITY FEATURES
+================================================================================
+
+- Session-based authentication with Passport.js
+- Secure password storage
+- Role-based access control
+- Session management with express-session
+- Database connection security
+- Input validation and sanitization
+- CSRF protection
+- Secure API endpoints
+
+================================================================================
+DESIGN SYSTEM
+================================================================================
+
+Color Theme (Light Mode):
+- Primary Color: Green (HSL: 142, 65%, 45%)
+- Background: White/Light gray
+- Accent Colors: Green shades
+- Border Colors: Subtle gray
+- Chart Colors: Green, Amber, Blue, Purple, Orange
+
+Typography:
+- Primary Font: Inter (Sans-serif)
+- Monospace Font: JetBrains Mono
+- Font Weights: 300-800
+
+Components:
+- Cards with shadow effects
+- Responsive tables
+- Interactive buttons with hover states
+- Modal dialogs
+- Dropdown menus
+- Toast notifications
+- Progress bars
+- Badges and status indicators
+- Tooltips
+- Form controls
+
+================================================================================
+RESPONSIVE DESIGN
+================================================================================
+
+Breakpoints:
+- Mobile: < 768px
+- Tablet: 768px - 1024px
+- Desktop: > 1024px
+
+Features:
+- Collapsible sidebar for mobile
+- Responsive grid layouts
+- Touch-friendly controls
+- Adaptive chart sizing
+- Mobile-optimized forms
+
+================================================================================
+INTEGRATION CAPABILITIES
+================================================================================
+
+Current:
+- PostgreSQL Database (Neon)
+- WebSocket for real-time updates
+- Session storage
+
+Planned/Supported:
+- WhatsApp Business API
+- Email Services (SMTP)
+- SMS Gateway
+- Payment Gateways
+- Government Subsidy Portals
+- Weather APIs for performance correlation
+
+================================================================================
+DATABASE SCHEMA
+================================================================================
+
+Key Tables (Managed by Drizzle ORM):
+- users: User accounts and authentication
+- leads: Lead information and tracking
+- projects: Project details and status
+- surveys: Site survey data
+- inventory: Stock and component tracking
+- invoices: Financial transactions
+- tickets: Service tickets and AMC
+- vendors: Vendor information
+- tasks: Task assignments
+- documents: Document metadata
+- communications: Message history
+- feedback: Customer feedback
+
+================================================================================
+FUTURE ENHANCEMENTS
+================================================================================
+
+Planned Features:
+- Mobile application (iOS/Android)
+- Advanced AI-powered analytics
+- Automated report generation
+- Integration with drone survey data
+- IoT device integration for monitoring
+- Advanced forecasting and predictions
+- Multi-language support
+- API for third-party integrations
+- Advanced document OCR
+- Automated quotation generation
+- Machine learning for lead scoring
+
+================================================================================
+SYSTEM REQUIREMENTS
+================================================================================
+
+Server Requirements:
+- Node.js 20.x or higher
+- PostgreSQL database
+- 2GB RAM minimum
+- 10GB storage space
+
+Browser Compatibility:
+- Chrome (recommended)
+- Firefox
+- Safari
+- Edge
+- Modern mobile browsers
+
+================================================================================
+CONTACT AND SUPPORT
+================================================================================
+
+For Soryouth Renewable Energy Pvt Ltd
+Solar EPC CRM System v1.0
+
+System manages operations across India for:
+- Residential solar installations
+- Commercial solar projects
+- Industrial solar solutions
+- AMC and maintenance services
+
+================================================================================
+END OF DOCUMENTATION
+================================================================================

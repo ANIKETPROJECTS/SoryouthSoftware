@@ -1,11 +1,35 @@
-import { Users, Briefcase, Wrench, IndianRupee, Clock, CheckCircle, AlertTriangle, Calendar, Package, Zap } from "lucide-react";
+import { Users, Briefcase, Wrench, IndianRupee, Clock, CheckCircle, AlertTriangle, Calendar, Package, Zap, TrendingUp } from "lucide-react";
 import { StatCard } from "@/components/stat-card";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Progress } from "@/components/ui/progress";
+import { Area, AreaChart, Bar, BarChart, CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
-//todo: remove mock functionality
+const revenueData = [
+  { month: "Jul", revenue: 850000, target: 1000000 },
+  { month: "Aug", revenue: 920000, target: 1000000 },
+  { month: "Sep", revenue: 1050000, target: 1100000 },
+  { month: "Oct", revenue: 1180000, target: 1200000 },
+  { month: "Nov", revenue: 1250000, target: 1300000 },
+  { month: "Dec", revenue: 1350000, target: 1400000 },
+];
+
+const installationData = [
+  { week: "Week 1", residential: 12, commercial: 8, industrial: 3 },
+  { week: "Week 2", residential: 15, commercial: 6, industrial: 5 },
+  { week: "Week 3", residential: 18, commercial: 10, industrial: 4 },
+  { week: "Week 4", residential: 14, commercial: 12, industrial: 6 },
+];
+
+const performanceData = [
+  { category: "Leads", count: 245 },
+  { category: "Site Surveys", count: 168 },
+  { category: "Proposals", count: 132 },
+  { category: "Active Projects", count: 89 },
+  { category: "Completed", count: 156 },
+];
+
 const activeInstallations = [
   { id: "INS-2024-012", customer: "Tech Park Pune", handler: "Rohit Patil", status: "In Progress", progress: 65, time: "Started 3 days ago" },
   { id: "INS-2024-013", customer: "Industrial Estate Mumbai", handler: "Sneha Iyer", status: "Quality Check", progress: 85, time: "Started 1 week ago" },
@@ -52,6 +76,72 @@ export default function Dashboard() {
             Welcome back, here's what's happening today
           </p>
         </div>
+      </div>
+
+      <div className="grid gap-6 lg:grid-cols-2">
+        <Card className="border border-card-border shadow-sm">
+          <CardHeader className="pb-3">
+            <CardTitle className="text-lg font-semibold flex items-center gap-2">
+              <TrendingUp className="h-5 w-5 text-primary" />
+              Revenue Trend
+            </CardTitle>
+            <CardDescription>Monthly revenue vs target (Last 6 months)</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <ResponsiveContainer width="100%" height={250}>
+              <AreaChart data={revenueData} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
+                <defs>
+                  <linearGradient id="colorRevenue" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.3}/>
+                    <stop offset="95%" stopColor="hsl(var(--primary))" stopOpacity={0}/>
+                  </linearGradient>
+                </defs>
+                <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                <XAxis dataKey="month" stroke="hsl(var(--muted-foreground))" fontSize={12} />
+                <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} tickFormatter={(value) => `₹${(value / 100000).toFixed(0)}L`} />
+                <Tooltip 
+                  contentStyle={{ 
+                    backgroundColor: 'hsl(var(--popover))',
+                    border: '1px solid hsl(var(--border))',
+                    borderRadius: '6px'
+                  }}
+                  formatter={(value: number) => [`₹${(value / 100000).toFixed(1)}L`, '']}
+                />
+                <Area type="monotone" dataKey="revenue" stroke="hsl(var(--primary))" fill="url(#colorRevenue)" strokeWidth={2} name="Revenue" />
+                <Area type="monotone" dataKey="target" stroke="hsl(var(--muted-foreground))" fill="none" strokeWidth={1} strokeDasharray="5 5" name="Target" />
+              </AreaChart>
+            </ResponsiveContainer>
+          </CardContent>
+        </Card>
+
+        <Card className="border border-card-border shadow-sm">
+          <CardHeader className="pb-3">
+            <CardTitle className="text-lg font-semibold flex items-center gap-2">
+              <Wrench className="h-5 w-5 text-primary" />
+              Installation Performance
+            </CardTitle>
+            <CardDescription>Projects by type (Last 4 weeks)</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <ResponsiveContainer width="100%" height={250}>
+              <BarChart data={installationData} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                <XAxis dataKey="week" stroke="hsl(var(--muted-foreground))" fontSize={12} />
+                <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} />
+                <Tooltip 
+                  contentStyle={{ 
+                    backgroundColor: 'hsl(var(--popover))',
+                    border: '1px solid hsl(var(--border))',
+                    borderRadius: '6px'
+                  }}
+                />
+                <Bar dataKey="residential" fill="hsl(var(--chart-1))" radius={[4, 4, 0, 0]} name="Residential" />
+                <Bar dataKey="commercial" fill="hsl(var(--chart-2))" radius={[4, 4, 0, 0]} name="Commercial" />
+                <Bar dataKey="industrial" fill="hsl(var(--chart-3))" radius={[4, 4, 0, 0]} name="Industrial" />
+              </BarChart>
+            </ResponsiveContainer>
+          </CardContent>
+        </Card>
       </div>
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">

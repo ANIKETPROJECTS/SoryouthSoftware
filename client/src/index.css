@@ -32,15 +32,15 @@
 
   --sidebar-border: 220 20% 92%;
 
-  --sidebar-primary: 221 83% 53%;
+  --sidebar-primary: 142 65% 45%;
 
   --sidebar-primary-foreground: 0 0% 100%;
 
-  --sidebar-accent: 220 14% 96%;
+  --sidebar-accent: 142 14% 96%;
 
   --sidebar-accent-foreground: 210 24% 16%;
 
-  --sidebar-ring: 221 83% 53%;
+  --sidebar-ring: 142 65% 45%;
 
   --popover: 0 0% 100%;
 
@@ -48,7 +48,7 @@
 
   --popover-border: 220 18% 93%;
 
-  --primary: 221 83% 53%;
+  --primary: 142 65% 45%;
 
   --primary-foreground: 0 0% 100%;
 
@@ -69,7 +69,7 @@
   --destructive-foreground: 0 0% 100%;
 
   --input: 220 20% 88%;
-  --ring: 221 83% 53%;
+  --ring: 142 65% 45%;
   --chart-1: 142 71% 45%;
   --chart-2: 38 92% 50%;
   --chart-3: 210 85% 55%;
