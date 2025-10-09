@@ -5,537 +5,531 @@ Complete Project Documentation
 
 PROJECT OVERVIEW
 ================================================================================
-This is a comprehensive Customer Relationship Management (CRM) system built 
-specifically for Soryouth Renewable Energy Pvt Ltd, a Solar EPC (Engineering, 
-Procurement, and Construction) company operating across India. The system 
-manages the complete lifecycle of solar installation projects from initial 
-lead capture to post-installation maintenance.
+This is a frontend prototype for a Customer Relationship Management (CRM) 
+system designed for Soryouth Renewable Energy Pvt Ltd, a Solar EPC 
+(Engineering, Procurement, and Construction) company operating across India. 
+
+CURRENT STATUS: This is a UI/UX prototype with frontend implementation. The
+backend is currently using in-memory storage for demonstration purposes.
 
 TECHNOLOGY STACK
 ================================================================================
-Frontend:
-- React 18.3.1 with TypeScript
-- Vite for build tooling
-- Tailwind CSS for styling
-- shadcn/ui component library
-- Recharts for data visualization
-- Wouter for routing
-- TanStack Query for state management
 
-Backend:
-- Node.js with Express
-- TypeScript
-- Drizzle ORM for database operations
-- Neon PostgreSQL database
-- Passport.js for authentication
-- Express Session for session management
+Frontend (IMPLEMENTED):
+- React 18.3.1 with TypeScript
+- Vite 5.4.20 for build tooling and dev server
+- Tailwind CSS 3.4.17 for styling
+- shadcn/ui component library (Radix UI components)
+- Recharts 2.15.2 for data visualization
+- Wouter 3.3.5 for client-side routing
+- TanStack Query 5.60.5 for state management
+- Framer Motion 11.13.1 for animations
+- Lucide React for icons
+
+Backend (TEMPLATE/MINIMAL):
+- Node.js with Express 4.21.2
+- TypeScript 5.6.3
+- In-memory storage (MemStorage) - currently active
+- Drizzle ORM 0.39.1 - configured but not yet connected to database
+- Schema defined for future PostgreSQL integration
 
 Design System:
 - Custom theme with green/white color scheme (light mode)
-- Dark mode support
-- Responsive design
-- Professional UI with Inter font family
+- Dark mode support with green accents
+- Responsive design using Tailwind breakpoints
+- Inter font family for UI text
+- JetBrains Mono for code/monospace text
 
 ================================================================================
-MAIN FEATURES AND MODULES
+ACTUAL IMPLEMENTATION STATUS
 ================================================================================
 
-1. DASHBOARD (/)
-================================================================================
-The central hub providing real-time overview of business metrics.
+FULLY IMPLEMENTED (Frontend):
+✓ Responsive UI layout with collapsible sidebar
+✓ Theme switcher (Light/Dark mode)
+✓ Navigation system with 19 distinct pages
+✓ Component library (buttons, cards, forms, dialogs, etc.)
+✓ Data visualization components (charts, graphs)
+✓ Mock data display for demonstration
 
-Features:
+TEMPLATE/PLACEHOLDER STATUS (Backend):
+⚠ In-memory storage only (data not persisted)
+⚠ No authentication system implemented
+⚠ No API routes defined (routes.ts is empty)
+⚠ Database schema defined but not connected
+⚠ No actual data operations
+
+================================================================================
+CURRENT ARCHITECTURE
+================================================================================
+
+Frontend Structure:
+/client
+  /src
+    /components
+      /ui - Reusable UI components (40+ components)
+      app-sidebar.tsx - Main navigation sidebar
+      stat-card.tsx - Dashboard statistics cards
+      theme-provider.tsx - Theme context provider
+      theme-toggle.tsx - Light/Dark mode toggle
+    /pages - 19 page components (all with mock data)
+    /hooks - Custom React hooks
+    /lib - Utilities and configurations
+    App.tsx - Main application component with routing
+    main.tsx - Application entry point
+
+Backend Structure:
+/server
+  index.ts - Express server setup
+  routes.ts - Empty route handlers (to be implemented)
+  storage.ts - In-memory storage interface
+  vite.ts - Vite development server integration
+
+Shared:
+/shared
+  schema.ts - Drizzle ORM schema definitions (users table defined)
+
+Storage Interface (server/storage.ts):
+- IStorage interface defines CRUD operations
+- MemStorage implements in-memory Map-based storage
+- Currently only supports User operations:
+  * getUser(id)
+  * getUserByUsername(username)
+  * createUser(user)
+
+================================================================================
+IMPLEMENTED PAGES AND FEATURES
+================================================================================
+
+1. DASHBOARD (/) - ✓ IMPLEMENTED
+================================================================================
+Fully functional dashboard with:
 - Time-based greeting (Good Morning/Afternoon/Evening)
-- Key Performance Indicators (KPIs):
-  * Today's Revenue with trend comparison
-  * Active Installations count
-  * Low Stock Items alerts
-  * Total Customers count
+- Four KPI stat cards showing mock data:
+  * Today's Revenue: ₹12,50,000 (+12.5%)
+  * Active Installations: 8 projects
+  * Low Stock Items: 3 items
+  * Total Customers: 156
   
-- Revenue Trend Chart:
-  * Area chart showing 6-month revenue vs target
-  * Visual trend analysis with gradient fill
-  * Monthly breakdown in Indian Rupees (Lakhs)
+- Revenue Trend Chart (NEW):
+  * Area chart with gradient fill
+  * 6-month revenue vs target visualization
+  * Green theme colors
+  * Responsive sizing
   
-- Installation Performance Chart:
-  * Bar chart showing weekly installation data
-  * Breakdown by project type (Residential, Commercial, Industrial)
-  * 4-week comparative view
+- Installation Performance Chart (NEW):
+  * Bar chart showing weekly data
+  * Breakdown by project type (Residential/Commercial/Industrial)
+  * 4-week comparison view
   
 - Active Installations Widget:
-  * Real-time project status tracking
-  * Handler assignment visibility
-  * Progress percentage with visual indicators
-  * Time tracking (when started)
+  * List of 3 mock installations
+  * Progress bars and status badges
+  * Handler information with avatars
   
 - Low Stock Alerts:
-  * Critical/Warning/OK status indicators
-  * Reorder level monitoring
-  * Current stock quantities
-  * Item details (Solar Panels, Inverters, Mounting Structures, Cables)
+  * 3 inventory items with stock levels
+  * Color-coded status (critical/warning/ok)
+  * Reorder level indicators
   
 - Upcoming Site Surveys:
-  * Schedule overview with dates and times
-  * Assigned engineer information
-  * Location details
+  * 3 scheduled surveys with dates
+  * Engineer assignments
+  * Location information
   
 - AMC Renewals Due:
-  * Contract value display
-  * Days remaining countdown
-  * Renewal date tracking
+  * 3 contracts approaching renewal
+  * Value and days remaining
   
 - Pending Approvals:
-  * Quotation approvals
-  * Design change requests
-  * Amount and submitter tracking
+  * 2 items requiring approval
+  * Type, amount, and submitter info
 
-2. LEAD MANAGEMENT (/leads)
-================================================================================
-Complete lead tracking and conversion pipeline.
+All data on dashboard is MOCK DATA for demonstration.
 
-Features:
-- Lead capture and contact information storage
-- Lead status tracking:
-  * New leads
-  * Proposal stage
-  * Negotiation phase
-  * Won deals
-  * Lost opportunities
-- Search and filter functionality
-- Contact details management
-- Lead source tracking
-- Conversion tracking
+2. OTHER PAGES (All using mock data displays):
 
-3. PROPOSAL & QUOTATION (/proposals)
-================================================================================
-Professional proposal and quote generation system.
+/leads - Lead Management ✓ UI IMPLEMENTED
+- Static page layout with placeholder content
 
-Features:
-- Quotation creation and management
-- Pricing calculations
-- System design specifications
-- ROI (Return on Investment) calculations
-- Proposal templates
-- Version control for revisions
-- Approval workflow
-- PDF generation capability
+/proposals - Proposal & Quotation ✓ UI IMPLEMENTED
+- Static page layout with placeholder content
 
-4. PROJECT PIPELINE (/projects)
-================================================================================
-Visual project management with Kanban-style workflow.
+/projects - Project Pipeline ✓ UI IMPLEMENTED
+- Static page layout with placeholder content
 
-Features:
-- Kanban board view of all projects
-- Project stages visualization
-- Client information display
-- System size and capacity tracking
-- Progress monitoring
-- Status updates
-- Team assignment
-- Timeline tracking
+/surveys - Site Survey & Documentation ✓ UI IMPLEMENTED
+- Static page layout with placeholder content
 
-5. SITE SURVEY & DOCUMENTATION (/surveys)
-================================================================================
-Technical site assessment and documentation management.
+/communications - Customer Communication ✓ UI IMPLEMENTED
+- Static page layout with placeholder content
 
-Features:
-- Survey scheduling and calendar
-- Engineer assignment
-- Site assessment checklists
-- Photo documentation upload
-- Technical measurements recording
-- Roof analysis data
-- Shadow analysis
-- System feasibility reports
-- Document attachment capability
+/tasks - Task Assignment & Workflow ✓ UI IMPLEMENTED
+- Static page layout with placeholder content
 
-6. CUSTOMER COMMUNICATION (/communications)
-================================================================================
-Multi-channel communication platform.
+/documents - Document Repository ✓ UI IMPLEMENTED
+- Static page layout with placeholder content
 
-Features:
-- WhatsApp integration
-- Email communication
-- SMS capabilities
-- Message templates
-- Communication history
-- Contact management
-- Bulk messaging
-- Template management
+/tickets - AMC & Service Tickets ✓ UI IMPLEMENTED
+- Static page layout with placeholder content
 
-7. TASK ASSIGNMENT & WORKFLOW (/tasks)
-================================================================================
-Team task management and workflow automation.
+/inventory - Inventory Management ✓ UI IMPLEMENTED
+- Static page layout with placeholder content
 
-Features:
-- Task creation and assignment
-- Priority levels
-- Due date tracking
-- Status updates
-- Task categories
-- Team workload view
-- Completion tracking
-- Automated reminders
+/invoicing - Invoicing & Payments ✓ UI IMPLEMENTED
+- Static page layout with placeholder content
 
-8. DOCUMENT REPOSITORY (/documents)
-================================================================================
-Centralized document storage and management.
+/subsidies - Subsidy & Financing ✓ UI IMPLEMENTED
+- Static page layout with placeholder content
 
-Features:
-- Document upload and storage
-- Category organization
-- Project-wise document linking
-- Version control
-- Search functionality
-- Access control
-- File type support (PDF, Images, CAD files)
-- Download capabilities
+/performance - Performance Monitoring ✓ UI IMPLEMENTED
+- Static page layout with placeholder content
 
-9. AMC & SERVICE TICKETS (/tickets)
-================================================================================
-Annual Maintenance Contract and service request management.
+/vendors - Vendor Management ✓ UI IMPLEMENTED
+- Static page layout with placeholder content
 
-Features:
-- AMC contract tracking
-- Service ticket generation
-- Priority assignment (High, Medium, Low)
-- Status tracking (Open, In Progress, Resolved)
-- Engineer assignment
-- Resolution time tracking
-- Customer feedback collection
-- Preventive maintenance scheduling
+/users - User & Role Management ✓ UI IMPLEMENTED
+- Static page layout with placeholder content
 
-10. INVENTORY MANAGEMENT (/inventory)
-================================================================================
-Complete inventory control for solar components.
+/analytics - Performance Analytics ✓ UI IMPLEMENTED
+- Static page layout with placeholder content
 
-Features:
-- Stock level monitoring
-- Component tracking:
-  * Solar Panels (various wattages)
-  * Inverters (String, Hybrid, Micro)
-  * Mounting Structures
-  * Cables and Connectors
-  * Batteries
-  * Monitoring Systems
-- Reorder level alerts
-- Stock movement tracking
-- Supplier information
-- Purchase order integration
-- Low stock notifications
-- Inventory valuation
+/expenses - Expense & Payment Tracking ✓ UI IMPLEMENTED
+- Static page layout with placeholder content
 
-11. INVOICING & PAYMENTS (/invoicing)
-================================================================================
-Financial transaction and invoice management.
+/feedback - Customer Feedback & Ratings ✓ UI IMPLEMENTED
+- Static page layout with placeholder content
 
-Features:
-- Invoice generation
-- Payment tracking
-- Payment status monitoring (Paid, Pending, Overdue)
-- Payment history
-- GST calculations
-- Multiple payment methods
-- Receipt generation
-- Payment reminders
-- Outstanding balance tracking
+/settings - Settings & Preferences ✓ UI IMPLEMENTED
+- Static page layout with placeholder content
 
-12. SUBSIDY & FINANCING (/subsidies)
-================================================================================
-Government subsidy and loan application management.
-
-Features:
-- Subsidy scheme information
-- Application form generation
-- Document submission tracking
-- Approval status monitoring
-- Loan application assistance
-- Financial institution coordination
-- Disbursement tracking
-- Compliance documentation
-
-13. PERFORMANCE MONITORING (/performance)
-================================================================================
-Real-time performance tracking of installed systems.
-
-Features:
-- System performance metrics
-- Energy generation tracking
-- Performance ratio calculations
-- Downtime monitoring
-- Efficiency analysis
-- Alert system for underperformance
-- Historical data comparison
-- Weather correlation
-
-14. VENDOR MANAGEMENT (/vendors)
-================================================================================
-Supplier and vendor relationship management.
-
-Features:
-- Vendor database
-- Vendor rating system
-- Purchase order management
-- Vendor performance tracking
-- Contact information
-- Payment terms
-- Product catalog
-- Vendor status (Active, Inactive)
-- Order history
-
-15. USER & ROLE MANAGEMENT (/users)
-================================================================================
-System user administration and access control.
-
-Features:
-- User account creation
-- Role assignment:
-  * Admin (full access)
-  * Sales (lead and proposal access)
-  * Engineer (technical and site access)
-  * Support (ticket and service access)
-- Permission management
-- Activity logging
-- User status control
-- Profile management
-- Password management
-
-16. PERFORMANCE ANALYTICS (/analytics)
-================================================================================
-Business intelligence and reporting.
-
-Features:
-- Conversion rate analysis
-- Sales growth metrics
-- Customer satisfaction scores
-- Engineer performance metrics
-- Revenue analytics
-- Project completion rates
-- Lead source effectiveness
-- Regional performance comparison
-- Custom report generation
-- Data export capabilities
-
-17. EXPENSE & PAYMENT TRACKING (/expenses)
-================================================================================
-Project cost and expense management.
-
-Features:
-- Project expense recording
-- Expense categories
-- Revenue vs Expense analysis
-- Cost breakdown
-- Budget tracking
-- Vendor payment tracking
-- Expense approval workflow
-- Financial reports
-- Profit margin calculations
-
-18. CUSTOMER FEEDBACK & RATINGS (/feedback)
-================================================================================
-Customer satisfaction and feedback collection.
-
-Features:
-- Feedback form collection
-- Rating system (1-5 stars)
-- Customer testimonials
-- Service quality tracking
-- Issue identification
-- Follow-up management
-- Satisfaction trends
-- Review management
-
-19. SETTINGS & PREFERENCES (/settings)
-================================================================================
-System configuration and personalization.
-
-Features:
-- User profile settings
-- Company branding customization
-- Theme selection (Light/Dark mode)
-- Color scheme customization
-- Notification preferences
-- Data backup options
-- System preferences
-- Language settings (planned)
-- Email configuration
+404 - Not Found Page ✓ IMPLEMENTED
+- Custom 404 error page
 
 ================================================================================
-KEY WORKFLOWS
+COMPONENT LIBRARY
 ================================================================================
 
-Lead to Installation Workflow:
-1. Lead capture → Lead Management
-2. Site survey scheduling → Site Survey module
-3. Proposal generation → Proposals
-4. Quotation approval → Pending Approvals
-5. Project creation → Project Pipeline
-6. Inventory allocation → Inventory Management
-7. Installation tracking → Active Installations
-8. Quality check and completion
-9. Invoice generation → Invoicing
-10. Payment collection → Payment Tracking
+UI Components (all from shadcn/ui):
+✓ Accordion - Collapsible content sections
+✓ Alert/Alert Dialog - Notifications and confirmations
+✓ Avatar - User profile images
+✓ Badge - Status indicators
+✓ Breadcrumb - Navigation trail
+✓ Button - Various button styles
+✓ Calendar - Date picker
+✓ Card - Content containers
+✓ Carousel - Image/content slider
+✓ Chart - Data visualization wrapper
+✓ Checkbox - Form checkbox
+✓ Collapsible - Expandable sections
+✓ Command - Command palette
+✓ Context Menu - Right-click menus
+✓ Dialog - Modal dialogs
+✓ Drawer - Side panels
+✓ Dropdown Menu - Dropdown selections
+✓ Form - Form components
+✓ Hover Card - Hover tooltips
+✓ Input/Input OTP - Text inputs
+✓ Label - Form labels
+✓ Menubar - Menu bars
+✓ Navigation Menu - Nav menus
+✓ Pagination - Page navigation
+✓ Popover - Popup content
+✓ Progress - Progress bars
+✓ Radio Group - Radio buttons
+✓ Resizable - Resizable panels
+✓ Scroll Area - Scrollable containers
+✓ Select - Dropdown select
+✓ Separator - Visual dividers
+✓ Sheet - Slide-out panels
+✓ Sidebar - Navigation sidebar
+✓ Skeleton - Loading placeholders
+✓ Slider - Range inputs
+✓ Switch - Toggle switches
+✓ Table - Data tables
+✓ Tabs - Tabbed interfaces
+✓ Textarea - Multi-line text
+✓ Toast - Notifications
+✓ Toggle - Toggle buttons
+✓ Tooltip - Hover tooltips
 
-Maintenance Workflow:
-1. AMC contract creation → AMC Management
-2. Preventive maintenance scheduling → Tasks
-3. Service ticket creation → Tickets
-4. Engineer assignment → Task Assignment
-5. Issue resolution → Ticket Management
-6. Customer feedback → Feedback Collection
-7. Contract renewal tracking → AMC Renewals
-
-================================================================================
-DATA VISUALIZATION
-================================================================================
-
-Charts and Graphs:
-- Revenue Trend (Area Chart): Monthly revenue vs target over 6 months
-- Installation Performance (Bar Chart): Weekly breakdown by project type
-- Sales Performance Charts
-- Lead Funnel Visualization
-- Stock Level Indicators
-- Performance Metrics Graphs
-- Expense Trend Analysis
-
-================================================================================
-SECURITY FEATURES
-================================================================================
-
-- Session-based authentication with Passport.js
-- Secure password storage
-- Role-based access control
-- Session management with express-session
-- Database connection security
-- Input validation and sanitization
-- CSRF protection
-- Secure API endpoints
+Custom Components:
+✓ app-sidebar.tsx - Main navigation with menu items
+✓ stat-card.tsx - Dashboard KPI cards
+✓ theme-provider.tsx - Theme management
+✓ theme-toggle.tsx - Light/Dark mode switcher
+✓ notifications-dropdown.tsx - Notification bell
 
 ================================================================================
 DESIGN SYSTEM
 ================================================================================
 
-Color Theme (Light Mode):
-- Primary Color: Green (HSL: 142, 65%, 45%)
-- Background: White/Light gray
-- Accent Colors: Green shades
-- Border Colors: Subtle gray
-- Chart Colors: Green, Amber, Blue, Purple, Orange
+Color Theme (Light Mode) - GREEN & WHITE:
+Primary: hsl(142, 65%, 45%) - Green
+Sidebar Primary: hsl(142, 65%, 45%) - Green
+Ring (Focus): hsl(142, 65%, 45%) - Green
+Background: hsl(220, 40%, 98%) - Off-white
+Foreground: hsl(210, 24%, 16%) - Dark gray
+Borders: hsl(220, 20%, 92%) - Light gray
+
+Color Theme (Dark Mode) - GREEN ACCENTS:
+Primary: hsl(142, 65%, 35%) - Dark green
+Background: hsl(142, 15%, 12%) - Dark green-gray
+Sidebar: hsl(142, 15%, 20%) - Darker green-gray
+All other colors adjusted for dark mode
+
+Chart Colors:
+Chart 1: hsl(142, 71%, 45%) - Green
+Chart 2: hsl(38, 92%, 50%) - Amber
+Chart 3: hsl(210, 85%, 55%) - Blue
+Chart 4: hsl(280, 70%, 60%) - Purple
+Chart 5: hsl(25, 80%, 55%) - Orange
 
 Typography:
-- Primary Font: Inter (Sans-serif)
-- Monospace Font: JetBrains Mono
-- Font Weights: 300-800
+Primary Font: Inter (300, 400, 500, 600, 700, 800)
+Monospace: JetBrains Mono (400, 500, 600)
+Serif: Georgia (fallback)
 
-Components:
-- Cards with shadow effects
-- Responsive tables
-- Interactive buttons with hover states
-- Modal dialogs
-- Dropdown menus
-- Toast notifications
-- Progress bars
-- Badges and status indicators
-- Tooltips
-- Form controls
+Spacing & Layout:
+Border Radius: 0.5rem (8px)
+Responsive Grid: Tailwind's grid system
+Breakpoints: sm: 640px, md: 768px, lg: 1024px, xl: 1280px
 
 ================================================================================
-RESPONSIVE DESIGN
+ROUTING SYSTEM
 ================================================================================
 
-Breakpoints:
-- Mobile: < 768px
-- Tablet: 768px - 1024px
-- Desktop: > 1024px
+Client-Side Routing (Wouter):
+- Hash-based routing for SPA behavior
+- 19 distinct routes configured
+- Automatic 404 handling
+- No server-side routing currently implemented
 
-Features:
-- Collapsible sidebar for mobile
-- Responsive grid layouts
-- Touch-friendly controls
-- Adaptive chart sizing
-- Mobile-optimized forms
-
-================================================================================
-INTEGRATION CAPABILITIES
-================================================================================
-
-Current:
-- PostgreSQL Database (Neon)
-- WebSocket for real-time updates
-- Session storage
-
-Planned/Supported:
-- WhatsApp Business API
-- Email Services (SMTP)
-- SMS Gateway
-- Payment Gateways
-- Government Subsidy Portals
-- Weather APIs for performance correlation
-
-================================================================================
-DATABASE SCHEMA
-================================================================================
-
-Key Tables (Managed by Drizzle ORM):
-- users: User accounts and authentication
-- leads: Lead information and tracking
-- projects: Project details and status
-- surveys: Site survey data
-- inventory: Stock and component tracking
-- invoices: Financial transactions
-- tickets: Service tickets and AMC
-- vendors: Vendor information
-- tasks: Task assignments
-- documents: Document metadata
-- communications: Message history
-- feedback: Customer feedback
+Route List:
+/ - Dashboard
+/leads - Lead Management
+/proposals - Proposals
+/projects - Projects
+/surveys - Site Surveys
+/communications - Communications
+/tasks - Tasks
+/documents - Documents
+/tickets - Service Tickets
+/inventory - Inventory
+/invoicing - Invoicing
+/subsidies - Subsidies
+/performance - Performance
+/vendors - Vendors
+/users - Users
+/analytics - Analytics
+/expenses - Expenses
+/feedback - Feedback
+/settings - Settings
+/* - 404 Not Found
 
 ================================================================================
-FUTURE ENHANCEMENTS
+STATE MANAGEMENT
 ================================================================================
 
-Planned Features:
-- Mobile application (iOS/Android)
-- Advanced AI-powered analytics
-- Automated report generation
-- Integration with drone survey data
-- IoT device integration for monitoring
-- Advanced forecasting and predictions
-- Multi-language support
-- API for third-party integrations
-- Advanced document OCR
-- Automated quotation generation
-- Machine learning for lead scoring
+TanStack Query (React Query):
+- Configured query client
+- Ready for API data fetching
+- Currently no actual queries implemented
+- Mock data used instead
+
+Local State:
+- React useState for component state
+- Theme state via Context API
+- Sidebar state via Context API
 
 ================================================================================
-SYSTEM REQUIREMENTS
+BUILD & DEPLOYMENT
 ================================================================================
 
-Server Requirements:
-- Node.js 20.x or higher
-- PostgreSQL database
-- 2GB RAM minimum
-- 10GB storage space
+Development:
+- Command: npm run dev
+- Server: tsx server/index.ts
+- Port: 5000 (required by Replit)
+- Hot Module Replacement enabled
+- Vite dev server integrated
 
-Browser Compatibility:
-- Chrome (recommended)
-- Firefox
-- Safari
-- Edge
-- Modern mobile browsers
+Production Build:
+- Frontend: vite build
+- Backend: esbuild server/index.ts
+- Output: dist/ directory
+- Start: node dist/index.js
+
+Scripts:
+"dev": Development server
+"build": Production build
+"start": Production server
+"check": TypeScript check
+"db:push": Drizzle schema push (not configured)
+
+================================================================================
+FUTURE IMPLEMENTATION NEEDED
+================================================================================
+
+Backend Implementation:
+☐ Connect to PostgreSQL database
+☐ Implement authentication (Passport.js or similar)
+☐ Create API routes in routes.ts
+☐ Implement CRUD operations for all entities
+☐ Add session management
+☐ Set up environment variables for secrets
+
+Data Models to Implement:
+☐ Leads schema and operations
+☐ Projects schema and operations
+☐ Surveys schema and operations
+☐ Inventory schema and operations
+☐ Invoices schema and operations
+☐ Tickets schema and operations
+☐ Vendors schema and operations
+☐ Communications schema and operations
+☐ Documents storage and metadata
+☐ Tasks and workflow schema
+☐ Analytics data aggregation
+
+Features to Develop:
+☐ User authentication and authorization
+☐ Role-based access control (Admin, Sales, Engineer, Support)
+☐ Real-time data updates (WebSocket)
+☐ File upload and storage
+☐ Email integration
+☐ WhatsApp Business API integration
+☐ SMS gateway integration
+☐ Payment gateway integration
+☐ PDF generation for invoices/proposals
+☐ Report generation
+☐ Data export functionality
+☐ Advanced search and filtering
+☐ Notification system
+☐ Activity logging and audit trail
+
+Mobile & Enhancement:
+☐ Mobile application (React Native)
+☐ Progressive Web App (PWA) features
+☐ Offline mode support
+☐ Push notifications
+☐ Multi-language support
+☐ Advanced analytics and BI
+
+Integration Opportunities:
+☐ Government subsidy portals
+☐ Weather API for performance correlation
+☐ Mapping services for site locations
+☐ Accounting software integration
+☐ CRM platforms (if needed)
+
+================================================================================
+TECHNICAL NOTES
+================================================================================
+
+Server Configuration:
+- Port 5000 is hardcoded (Replit requirement)
+- Binds to 0.0.0.0 for external access
+- Separate handling for dev vs production
+- Error handling middleware in place
+
+Dependencies:
+- All UI dependencies installed
+- Drizzle ORM configured but not used
+- Express configured but minimal routes
+- No database connection currently active
+
+Environment:
+- NODE_ENV used to switch dev/prod modes
+- No other environment variables currently used
+- No .env file required for current setup
+
+Security Considerations:
+⚠ No authentication - system is open
+⚠ No authorization - no role checks
+⚠ No input validation on backend
+⚠ No rate limiting
+⚠ No CSRF protection
+⚠ Sessions not configured
+⚠ Passwords would be stored in plain text (no hashing implemented)
+
+These security features MUST be implemented before production use.
+
+================================================================================
+GETTING STARTED
+================================================================================
+
+Installation:
+1. Clone the repository
+2. Run: npm install
+3. Run: npm run dev
+4. Open: http://localhost:5000
+
+What You'll See:
+- Fully functional UI with navigation
+- Dashboard with charts and widgets
+- 19 different pages with layouts
+- Theme switcher (light/dark mode)
+- Responsive design
+- All data is mock/demo data
+
+What's NOT Working:
+- No data persistence (refresh loses everything)
+- No user accounts or login
+- No actual API calls
+- No database operations
+- No file uploads
+- No integrations
+
+================================================================================
+FOR DEVELOPERS
+================================================================================
+
+To Add New Features:
+
+1. Backend Route:
+   - Edit server/routes.ts
+   - Add API endpoint (prefix with /api)
+   - Use storage interface for data operations
+
+2. Frontend Page:
+   - Create component in client/src/pages
+   - Add route in client/src/App.tsx
+   - Add to sidebar in client/src/components/app-sidebar.tsx
+
+3. Database Model:
+   - Define schema in shared/schema.ts using Drizzle
+   - Add methods to storage interface
+   - Implement in storage class
+
+4. UI Component:
+   - Use existing components from /components/ui
+   - Follow design system patterns
+   - Use Tailwind classes for styling
+
+Code Standards:
+- TypeScript strict mode
+- ESLint configuration present
+- Consistent naming conventions
+- Component composition pattern
 
 ================================================================================
 CONTACT AND SUPPORT
 ================================================================================
 
-For Soryouth Renewable Energy Pvt Ltd
-Solar EPC CRM System v1.0
+Project: Soryouth Renewable Energy CRM
+Version: 1.0.0 (Prototype/Template)
+Type: Frontend UI Prototype
+Status: Development - Backend Implementation Needed
 
-System manages operations across India for:
+This system is designed for:
 - Residential solar installations
-- Commercial solar projects
+- Commercial solar projects  
 - Industrial solar solutions
 - AMC and maintenance services
+
+Current Use: UI/UX demonstration and design validation
+Production Ready: NO - requires backend implementation
 
 ================================================================================
 END OF DOCUMENTATION
