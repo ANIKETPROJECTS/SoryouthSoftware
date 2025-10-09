@@ -7,9 +7,19 @@ interface StatCardProps {
   change?: string;
   changeType?: "positive" | "negative" | "neutral";
   icon: LucideIcon;
+  iconColor?: string;
+  iconBgColor?: string;
 }
 
-export function StatCard({ title, value, change, changeType = "neutral", icon: Icon }: StatCardProps) {
+export function StatCard({ 
+  title, 
+  value, 
+  change, 
+  changeType = "neutral", 
+  icon: Icon,
+  iconColor = "text-primary",
+  iconBgColor = "bg-primary/10"
+}: StatCardProps) {
   const changeColors = {
     positive: "text-chart-1",
     negative: "text-destructive",
@@ -17,20 +27,22 @@ export function StatCard({ title, value, change, changeType = "neutral", icon: I
   };
 
   return (
-    <Card className="border-t-4 border-t-primary">
+    <Card className="border border-card-border shadow-sm">
       <CardContent className="p-6">
-        <div className="flex items-center justify-between mb-4">
-          <h3 className="text-sm font-medium text-muted-foreground uppercase tracking-wide">
+        <div className="flex items-center justify-between mb-3">
+          <p className="text-sm font-medium text-muted-foreground">
             {title}
-          </h3>
-          <Icon className="h-5 w-5 text-primary" />
+          </p>
+          <div className={`p-2.5 rounded-lg ${iconBgColor}`}>
+            <Icon className={`h-5 w-5 ${iconColor}`} />
+          </div>
         </div>
         <div className="space-y-1">
-          <p className="text-3xl font-bold tabular-nums" data-testid={`stat-${title.toLowerCase().replace(/\s/g, '-')}`}>
+          <p className="text-3xl font-semibold tabular-nums" data-testid={`stat-${title.toLowerCase().replace(/\s/g, '-')}`}>
             {value}
           </p>
           {change && (
-            <p className={`text-sm ${changeColors[changeType]}`}>
+            <p className={`text-sm font-medium ${changeColors[changeType]}`}>
               {change}
             </p>
           )}
