@@ -1,0 +1,203 @@
+Here’s your **perfect Replit prompt** — designed to generate a **complete CRM system for Soryouth Renewable Energy Pvt Ltd (Solar EPC)** with full UI (dummy data only), working CRUD operations, analytics, Indian names, rupee currency, and a professional green/white theme.
+
+You can **copy–paste this entire prompt into Replit (or ChatGPT with “Build an App”)** to make it build the app for you 👇
+
+---
+
+## 💬 **Replit Prompt: Build a Full CRM UI for Soryouth Renewable Energy Pvt Ltd (Solar EPC CRM System)**
+
+Build a **fully functional frontend-only CRM application** (UI only, using **dummy data**) for
+**“Soryouth Renewable Energy Pvt Ltd”**, a **Solar EPC (Engineering, Procurement & Construction)** company in India.
+
+The CRM should be a **complete, visually rich system** with **lots of modules, dashboards, forms, tables, and analytics — all connected with dummy data and full CRUD operations (Create, Read, Update, Delete)** using local state or mock APIs.
+
+---
+
+### 🎨 **General Design & Theme**
+
+* Use a **modern green & white theme** (solar energy aesthetic).
+* Clean, dashboard-style UI with sidebar navigation.
+* Use **Indian names** for customers, employees, leads, and other data.
+* Use **₹ (Rupee symbol)** and **Indian currency format** (e.g., ₹2,50,000).
+* Add charts, analytics cards, icons, and tables with realistic dummy data in all sections.
+* The application must look **feature-rich and complete** with working navigation and dummy interactivity.
+
+---
+
+### ⚙️ **Core CRM Modules (Functional Sections)**
+
+#### 1. **Dashboard & Analytics**
+
+* Overview cards for:
+
+  * Total Leads, Active Projects, AMC Tickets, Monthly Revenue, Team Productivity.
+* Charts showing:
+
+  * Lead conversion rate
+  * Monthly sales performance
+  * Installation progress by region (map or bar chart)
+  * Top-performing sales engineers
+* KPI metrics (with dummy numbers)
+* Real-time date/time display and greeting (e.g., “Good Afternoon, Sairaj!”)
+
+---
+
+#### 2. **Lead Management**
+
+* Table of all leads with columns: Lead ID, Name, Source, Contact, Assigned To, Stage, Status, Expected Value (₹).
+* CRUD functionality (Add / Edit / Delete / View lead details)
+* Filter by stage (New, Proposal Sent, Negotiation, Won, Lost)
+* Lead Detail View with contact info, notes, and activity timeline.
+
+---
+
+#### 3. **Proposal & Quotation Management**
+
+* Section to generate proposal (dummy PDF preview)
+* Quotation table with fields: Proposal ID, Customer, Project Size (kW), Quotation Value (₹), Date, Status.
+* Option to duplicate a proposal.
+* Template selection dropdown (e.g., “Residential Solar”, “Commercial Rooftop”)
+* CRUD for proposals with dummy values.
+
+---
+
+#### 4. **Project Pipeline Tracking**
+
+* Kanban-style view showing projects under different stages:
+  **Survey → Design → Procurement → Installation → Commissioning → Handover**
+* Each card shows project name, assigned engineer, start/end date, and progress bar.
+* Click to open detailed project info (Gantt chart style optional).
+* Add/Edit/Delete project stages (dummy).
+
+---
+
+#### 5. **Site Survey & Documentation**
+
+* List of scheduled surveys with date, location, engineer name.
+* Upload section (dummy) for photos, site drawings, and documents.
+* Form with dummy GPS coordinates, survey remarks, and checklists.
+* CRUD operations for survey records.
+
+---
+
+#### 6. **Customer Communication**
+
+* WhatsApp & Email integration (UI only) for sending notifications.
+* Chat-style interface (dummy messages).
+* Templates for messages like proposal sent, installation started, service reminder, etc.
+* Contact book with Indian names and numbers (e.g., +91 98765 43210).
+
+---
+
+#### 7. **Task Assignment & Internal Workflow**
+
+* Task dashboard for employees.
+* Add/Edit/Delete tasks with fields like Task ID, Title, Assigned To, Priority, Due Date, Status.
+* Calendar view showing task schedules.
+* Filter by employee or status.
+
+---
+
+#### 8. **Document Repository**
+
+* Upload and manage dummy documents (PPA, Agreements, Layouts, Drawings).
+* Category tabs: Agreements, Technical, Financial, Legal.
+* Preview section (dummy thumbnails).
+* CRUD operations for documents.
+
+---
+
+#### 9. **AMC (Annual Maintenance Contract) & Service Ticket Management**
+
+* AMC dashboard showing:
+
+  * Total active AMC contracts
+  * Upcoming renewals
+  * Revenue generated from AMC
+* Ticket table with Ticket ID, Customer Name, Issue Type, Priority, Status, Assigned Technician, Resolution Date.
+* Dummy workflow for "Create Ticket → Assign → Resolve".
+* Analytics: tickets by category, resolution time average.
+
+---
+
+#### 10. **User & Role Management**
+
+* Role-based access levels: Admin, Sales Executive, Engineer, Customer Support.
+* UI toggle to simulate different roles.
+* Table with user list (Name, Role, Email, Status).
+* CRUD for user management (dummy data).
+
+---
+
+### 🧠 **Extra Modules (to impress the client)**
+
+#### 11. **Performance Analytics**
+
+* Charts showing:
+
+  * Sales growth over time
+  * Lead-to-sale conversion ratio
+  * Customer satisfaction score
+  * Engineer task completion rate
+* Export dummy analytics as CSV/PDF buttons.
+
+#### 12. **Expense & Payment Tracking**
+
+* Add dummy entries for solar material purchases, installation costs, etc.
+* Summarize monthly expenses and profit margin.
+* Graph: revenue vs expenses chart.
+* Use ₹ for all currency values.
+
+#### 13. **Customer Feedback & Rating**
+
+* Form to collect feedback after installation.
+* Dummy ratings and comments list.
+* Dashboard showing average satisfaction score.
+
+#### 14. **Notifications Center**
+
+* Bell icon with dropdown showing reminders, AMC renewals, pending approvals.
+* Dummy notifications with timestamps.
+
+#### 15. **Settings & Preferences**
+
+* Theme toggle (Light/Dark but both in green/white palette)
+* Profile settings (with dummy user)
+* Data backup (dummy progress bar)
+* Company branding options (logo, address, etc.)
+
+---
+
+### 📱 **UI & Responsiveness**
+
+* Fully responsive layout (desktop, tablet, mobile view)
+* Sticky header and collapsible sidebar
+* All CRUD modals, tables, and forms should look polished with dummy interactivity
+
+---
+
+### 🧾 **Dummy Data Guidelines**
+
+* Use **realistic Indian names** (e.g., “Rohit Patil”, “Sneha Iyer”, “Ananya Joshi”)
+* Cities like Mumbai, Pune, Nashik, Nagpur, Delhi, Bangalore
+* Use Indian phone numbers and ₹ currency
+* Dates should be within 2024–2025 range
+* Dummy projects: “Solar Rooftop 100kW - Pune”, “Residential Solar - Thane”, etc.
+
+---
+
+### 📊 **Overall Goal**
+
+Create a **complete, visually rich CRM dashboard and system (UI only)**
+that looks **fully functional, detailed, and business-ready**, with:
+
+* Working CRUD features (dummy data only)
+* Green/white professional design
+* Rich analytics and interactivity
+* Lots of populated sections and realistic Indian content
+
+This must look like a **ready-to-launch CRM demo** that could easily be converted into a live product.
+
+---
+
+Would you like me to optimize this prompt specifically for **Next.js + Tailwind** (Replit AI tends to use them) so that the generated CRM has better design components and chart integrations (like Recharts or Chart.js)?
